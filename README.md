@@ -44,11 +44,11 @@ Open `graph.py`. Implement:
 
 **Question 1.** Why does adding an undirected edge require updating two adjacency lists?
 
-YOUR ANSWER HERE
+An undirected edge connects two vertices equally in both direction like between u and v. Because an adjacency list stores for each vertex the neighbors reachable from it, v must be added to u's list and u must be added to v's list so traversal and lookup work from either end
 
 **Question 2.** What is one advantage of an adjacency list over an adjacency matrix for a graph with relatively few edges?
 
-YOUR ANSWER HERE
+It uses less memory (O(V + E) instead of O(V^2)), and iterating over a vertex's actual neighbors takes less time (O(deg(v)) instead of scanning all V entries in a row).
 
 ### Part 2 — Depth-first search (DFS)
 
@@ -64,7 +64,7 @@ Suggested approach:
 
 **Question 3.** What prevents DFS from visiting vertices forever when a graph contains a cycle?
 
-YOUR ANSWER HERE
+Maintaining a visited set and only recursing into neighbors not already in visited stops DFS from entering again previously explored vertices in a cycle.
 
 **Question 4.** Starting at `A` in Graph 1 below, write the DFS visit order. Explain where DFS first needs to backtrack.
 
@@ -84,7 +84,7 @@ Suggested approach:
 
 **Question 5.** Why should BFS mark a neighbor visited when it is **enqueued**, rather than waiting until it is removed from the queue?
 
-YOUR ANSWER HERE
+Marking a neighbor visited when enqueued stops the same vertex from being pushed onto the queue multiple times by different already discovered vertices before it is popped. Without early marking, duplicate entries waste memory and can make a vertex to be processed in order more than once.
 
 **Question 6.** Starting at `A` in Graph 1, write the BFS visit order and list the queue contents immediately after processing `A` and immediately after processing `B`.
 
