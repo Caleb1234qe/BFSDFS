@@ -68,8 +68,9 @@ Maintaining a visited set and only recursing into neighbors not already in visit
 
 **Question 4.** Starting at `A` in Graph 1 below, write the DFS visit order. Explain where DFS first needs to backtrack.
 
-YOUR ANSWER HERE
+DFS Visit Order: [A, B, D, E, F, C]. The DFS needs to be backtracked at D
 
+Where DFS First Needs to Backtrack: At D.
 ### Part 3 — Breadth-first search (BFS)
 
 Implement `bfs(start)` in `graph.py` using a **queue** (`collections.deque` is already imported). Return a list of vertices in the order they are removed from the queue. You may assume `start` exists.
@@ -88,7 +89,11 @@ Marking a neighbor visited when enqueued stops the same vertex from being pushed
 
 **Question 6.** Starting at `A` in Graph 1, write the BFS visit order and list the queue contents immediately after processing `A` and immediately after processing `B`.
 
-YOUR ANSWER HERE
+BFS Visit Order: ['A', 'B', 'C', 'D', 'E', 'F']
+
+Queue Immediately After Processing A: ['B', 'C']
+
+Queue Immediately After Processing B: ['C', 'D', 'E']
 
 ### Part 4 — Test your code
 
@@ -132,15 +137,17 @@ Tests also check neighbor lists and duplicate-edge handling. **Do not modify `te
 
 **Question 7.** Why do searches starting at `A` in Graph 3 not visit `X`, `Y`, or `Z`?
 
-YOUR ANSWER HERE
+Searches starting at A in Graph 3 do not visit X, Y, or Z because those vertices belong to a disconnected section with no path of edges connecting A to X, Y, or Z. Because DFS and BFS only traverse vertices reachable from the starting vertex with existing edges, unreachable vertices never enter the traversal.
 
 **Question 8.** Suppose every edge has the same cost. Which search is useful for finding a path with the fewest edges from a starting vertex: DFS or BFS? Why?
 
-YOUR ANSWER HERE
+BFS is the right choice when every edge has the same cost and you want a path with the fewest edges from a start vertex. BFS explores vertices in non-decreasing order of edge distance layer by layer. The first time BFS reaches a target vertex, it has found a path using the minimum possible number of edges. DFS dives deep down a single branch first and can hit a target through a much longer path before checking shorter alternatives.
 
 **Question 9.** After your program works, describe one difference between the orders produced by DFS and BFS on Graph 1.
 
-YOUR ANSWER HERE
+On Graph 1 starting at A, DFS produces A, B, D, E, F, C while BFS produces A, B, C, D, E, F:
+
+DFS follows a single branch down to its dead end at D (A -> B -> D) before backtracking to explore E, F, and C, whereas BFS visits vertices by distance from A, visiting direct neighbor C (1 edge from A) right after B and before going deeper into D and E (2 edges from A).
 
 ### Part 5 — Optional visualization (not graded)
 
